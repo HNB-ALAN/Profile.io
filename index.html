@@ -36,10 +36,47 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* ── Language Toggle ── */
+  .lang-bar {
+    max-width: 980px;
+    margin: 20px auto 0;
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 4px;
+  }
+  .lang-toggle {
+    display: flex;
+    background: var(--white);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    border: 1px solid var(--line);
+  }
+  .lang-toggle button {
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    font-family: "Source Sans 3", sans-serif;
+  }
+  .lang-toggle button.active {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .lang-toggle button:hover:not(.active) {
+    background: var(--line-soft);
+    color: var(--ink);
+  }
+
   /* ── Shell ── */
   .cv {
     max-width: 980px;
-    margin: 36px auto;
+    margin: 12px auto 36px;
     background: var(--white);
     box-shadow: 0 2px 4px rgba(0,0,0,0.04), 0 12px 40px rgba(0,0,0,0.08);
     display: grid;
@@ -457,9 +494,10 @@
 
   /* ── Responsive ── */
   @media (max-width: 760px) {
+    .lang-bar { margin: 12px 12px 0; }
     .cv {
       grid-template-columns: 1fr;
-      margin: 0;
+      margin: 8px 0 0;
     }
     .sidebar { padding: 32px 24px; }
     .main { padding: 32px 24px; }
@@ -470,6 +508,7 @@
   }
 
   @media print {
+    .lang-bar { display: none; }
     body { background: #fff; }
     .cv {
       margin: 0;
@@ -486,6 +525,14 @@
 </head>
 <body>
 
+<!-- Language Toggle -->
+<div class="lang-bar">
+  <div class="lang-toggle">
+    <button id="btn-vi" class="active" onclick="setLang('vi')">VI</button>
+    <button id="btn-en" onclick="setLang('en')">EN</button>
+  </div>
+</div>
+
 <div class="cv">
 
   <!-- Sidebar -->
@@ -501,7 +548,7 @@
     <div class="sidebar-divider"></div>
 
     <div class="sidebar-block">
-      <h3>Liên hệ</h3>
+      <h3><span data-vi="Liên hệ" data-en="Contact">Liên hệ</span></h3>
       <ul class="contact-list">
         <li>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c9a962" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
@@ -513,7 +560,7 @@
         </li>
         <li>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c9a962" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          TP. Hồ Chí Minh / Hà Nội
+          <span data-vi="TP. Hồ Chí Minh / Hà Nội" data-en="Ho Chi Minh City / Hanoi">TP. Hồ Chí Minh / Hà Nội</span>
         </li>
       </ul>
     </div>
@@ -521,11 +568,11 @@
     <div class="sidebar-divider"></div>
 
     <div class="sidebar-block sidebar-edu">
-      <h3>Học vấn</h3>
-      <div class="edu-title">Đại học FPT – TP.HCM</div>
-      <div class="edu-sub">Công nghệ thông tin</div>
-      <div class="edu-sub">Trí tuệ nhân tạo &amp; Khoa học dữ liệu</div>
-      <div class="edu-sub">GPA: 3.0/4.0 · Tốt nghiệp 2025</div>
+      <h3><span data-vi="Học vấn" data-en="Education">Học vấn</span></h3>
+      <div class="edu-title"><span data-vi="Đại học FPT – TP.HCM" data-en="FPT University – Ho Chi Minh City">Đại học FPT – TP.HCM</span></div>
+      <div class="edu-sub"><span data-vi="Công nghệ thông tin" data-en="Information Technology">Công nghệ thông tin</span></div>
+      <div class="edu-sub"><span data-vi="Trí tuệ nhân tạo &amp; Khoa học dữ liệu" data-en="Artificial Intelligence &amp; Data Science">Trí tuệ nhân tạo &amp; Khoa học dữ liệu</span></div>
+      <div class="edu-sub"><span data-vi="GPA: 3.0/4.0 · Tốt nghiệp 2025" data-en="GPA: 3.0/4.0 · Graduated 2025">GPA: 3.0/4.0 · Tốt nghiệp 2025</span></div>
       <div class="edu-date">05/2022 – 06/2025</div>
     </div>
 
@@ -551,18 +598,18 @@
     <div class="sidebar-spacer"></div>
 
     <div class="sidebar-block sidebar-meta">
-      <h3>Ngôn ngữ</h3>
-      <p>Tiếng Việt · Tiếng Anh</p>
+      <h3><span data-vi="Ngôn ngữ" data-en="Languages">Ngôn ngữ</span></h3>
+      <p><span data-vi="Tiếng Việt · Tiếng Anh" data-en="Vietnamese · English">Tiếng Việt · Tiếng Anh</span></p>
     </div>
 
     <div class="sidebar-block sidebar-meta">
-      <h3>Kỹ năng mềm</h3>
-      <p>Giải quyết vấn đề · Lập kế hoạch</p>
+      <h3><span data-vi="Kỹ năng mềm" data-en="Soft Skills">Kỹ năng mềm</span></h3>
+      <p><span data-vi="Giải quyết vấn đề · Lập kế hoạch" data-en="Problem Solving · Planning">Giải quyết vấn đề · Lập kế hoạch</span></p>
     </div>
 
     <div class="sidebar-block sidebar-meta">
-      <h3>Sở thích</h3>
-      <p>Thiện nguyện · Xem phim</p>
+      <h3><span data-vi="Sở thích" data-en="Interests">Sở thích</span></h3>
+      <p><span data-vi="Thiện nguyện · Xem phim" data-en="Volunteering · Films">Thiện nguyện · Xem phim</span></p>
     </div>
   </aside>
 
@@ -570,15 +617,16 @@
   <main class="main">
 
     <header class="main-header">
-      <div class="label">Mục tiêu nghề nghiệp</div>
+      <div class="label"><span data-vi="Mục tiêu nghề nghiệp" data-en="Career Objective">Mục tiêu nghề nghiệp</span></div>
       <p class="summary">
-        Tập trung phát triển sản phẩm AI/backend chất lượng production: microservices, pipeline dữ liệu, và tích hợp AI vào sản phẩm thực tế.
+        <span data-vi="Tập trung phát triển sản phẩm AI/backend chất lượng production: microservices, pipeline dữ liệu, và tích hợp AI vào sản phẩm thực tế." data-en="Focused on building production-quality AI/backend products: microservices, data pipelines, and integrating AI into real-world applications.">Tập trung phát triển sản phẩm AI/backend chất lượng production: microservices, pipeline dữ liệu, và tích hợp AI vào sản phẩm thực tế.</span>
       </p>
     </header>
 
     <section class="section">
-      <div class="section-head"><h2>Dự án nghiên cứu & phát triển cá nhân</h2></div>
+      <div class="section-head"><h2><span data-vi="Dự án nghiên cứu &amp; phát triển cá nhân" data-en="Personal R&amp;D Projects">Dự án nghiên cứu &amp; phát triển cá nhân</span></h2></div>
 
+      <!-- Project 1 -->
       <article class="proj">
         <div class="proj-top">
           <div class="proj-name">Alu-vivu — AI Event Networking Platform</div>
@@ -586,14 +634,14 @@
         </div>
         <div class="proj-tagline">Web (Next.js) · Mobile (Flutter) · Admin Dashboard · Face Recognition · AI Matching</div>
         <p class="proj-desc">
-          Nền tảng networking cho sự kiện alumni, ứng dụng AI để gợi ý kết nối phù hợp thay vì networking ngẫu nhiên. Tham gia xây dựng các microservice backend (NestJS + Fastify, Prisma), tích hợp AI Onboarding (LangGraph agent), Smart Matching Engine (hybrid scoring: embedding + rule-based), Face Recognition (on-device TFLite + server-side pgvector similarity search), và Icebreaker Engine (RAG + LLM).
+          <span data-vi="Nền tảng networking cho sự kiện alumni, ứng dụng AI để gợi ý kết nối phù hợp thay vì networking ngẫu nhiên. Tham gia xây dựng các microservice backend (NestJS + Fastify, Prisma), tích hợp AI Onboarding (LangGraph agent), Smart Matching Engine (hybrid scoring: embedding + rule-based), Face Recognition (on-device TFLite + server-side pgvector similarity search), và Icebreaker Engine (RAG + LLM)." data-en="A networking platform for alumni events, using AI to suggest relevant connections instead of random networking. Built backend microservices (NestJS + Fastify, Prisma), integrated AI Onboarding (LangGraph agent), Smart Matching Engine (hybrid scoring: embedding + rule-based), Face Recognition (on-device TFLite + server-side pgvector similarity search), and Icebreaker Engine (RAG + LLM).">Nền tảng networking cho sự kiện alumni, ứng dụng AI để gợi ý kết nối phù hợp thay vì networking ngẫu nhiên. Tham gia xây dựng các microservice backend (NestJS + Fastify, Prisma), tích hợp AI Onboarding (LangGraph agent), Smart Matching Engine (hybrid scoring: embedding + rule-based), Face Recognition (on-device TFLite + server-side pgvector similarity search), và Icebreaker Engine (RAG + LLM).</span>
         </p>
         <ul>
-          <li>Xây dựng và vận hành các service Node.js (Auth, User, Event, Connection, Realtime Suggestion) trên NestJS + Fastify, kết nối PostgreSQL qua Prisma ORM.</li>
-          <li>Triển khai vector search bằng pgvector (HNSW index) cho profile embeddings (1536-dim) và face embeddings (512-dim), phục vụ Matching Engine và Face Recognition.</li>
-          <li>Thiết kế hàng đợi bất đồng bộ với AWS SQS (profile-embedding-queue, rag-indexing-queue) và cache/session bằng Redis (AWS ElastiCache).</li>
-          <li>Đóng góp phần realtime: WebSocket (`ws`), polling, Server-Sent Events fallback cho gợi ý kết nối theo thời gian thực.</li>
-          <li>Triển khai hạ tầng trên AWS ECS (Fargate), ALB, RDS Proxy, Secrets Manager; quản lý qua monorepo pnpm + Turborepo.</li>
+          <li><span data-vi="Xây dựng và vận hành các service Node.js (Auth, User, Event, Connection, Realtime Suggestion) trên NestJS + Fastify, kết nối PostgreSQL qua Prisma ORM." data-en="Built and operated Node.js services (Auth, User, Event, Connection, Realtime Suggestion) on NestJS + Fastify, connected to PostgreSQL via Prisma ORM.">Xây dựng và vận hành các service Node.js (Auth, User, Event, Connection, Realtime Suggestion) trên NestJS + Fastify, kết nối PostgreSQL qua Prisma ORM.</span></li>
+          <li><span data-vi="Triển khai vector search bằng pgvector (HNSW index) cho profile embeddings (1536-dim) và face embeddings (512-dim), phục vụ Matching Engine và Face Recognition." data-en="Implemented vector search using pgvector (HNSW index) for profile embeddings (1536-dim) and face embeddings (512-dim), serving the Matching Engine and Face Recognition.">Triển khai vector search bằng pgvector (HNSW index) cho profile embeddings (1536-dim) và face embeddings (512-dim), phục vụ Matching Engine và Face Recognition.</span></li>
+          <li><span data-vi="Thiết kế hàng đợi bất đồng bộ với AWS SQS (profile-embedding-queue, rag-indexing-queue) và cache/session bằng Redis (AWS ElastiCache)." data-en="Designed async queues with AWS SQS (profile-embedding-queue, rag-indexing-queue) and cache/session with Redis (AWS ElastiCache).">Thiết kế hàng đợi bất đồng bộ với AWS SQS (profile-embedding-queue, rag-indexing-queue) và cache/session bằng Redis (AWS ElastiCache).</span></li>
+          <li><span data-vi="Đóng góp phần realtime: WebSocket (`ws`), polling, Server-Sent Events fallback cho gợi ý kết nối theo thời gian thực." data-en="Contributed realtime features: WebSocket (`ws`), polling, Server-Sent Events fallback for real-time connection suggestions.">Đóng góp phần realtime: WebSocket (`ws`), polling, Server-Sent Events fallback cho gợi ý kết nối theo thời gian thực.</span></li>
+          <li><span data-vi="Triển khai hạ tầng trên AWS ECS (Fargate), ALB, RDS Proxy, Secrets Manager; quản lý qua monorepo pnpm + Turborepo." data-en="Deployed infrastructure on AWS ECS (Fargate), ALB, RDS Proxy, Secrets Manager; managed via pnpm + Turborepo monorepo.">Triển khai hạ tầng trên AWS ECS (Fargate), ALB, RDS Proxy, Secrets Manager; quản lý qua monorepo pnpm + Turborepo.</span></li>
         </ul>
         <div class="stack">
           <span class="stack-label">Stack</span>
@@ -612,20 +660,21 @@
         </div>
       </article>
 
+      <!-- Project 2 -->
       <article class="proj">
         <div class="proj-top">
           <div class="proj-name">VINA-too — AI-powered ATS (Career Management Platform)</div>
         </div>
         <div class="proj-tagline">Multi-tenant · Candidate Pipeline · AI Service</div>
         <p class="proj-desc">
-          Hệ thống ATS (Applicant Tracking System) nội bộ tích hợp AI, hỗ trợ quy trình tuyển dụng end-to-end: đăng tin, quản lý ứng viên, sinh nội dung JD/email bằng AI. Trực tiếp làm việc trên module Candidates: tách các service tập trung (candidate processor, orchestration service, dashboard cache, bulk actions), viết unit test và property test đảm bảo chuẩn production.
+          <span data-vi="Hệ thống ATS (Applicant Tracking System) nội bộ tích hợp AI, hỗ trợ quy trình tuyển dụng end-to-end: đăng tin, quản lý ứng viên, sinh nội dung JD/email bằng AI. Trực tiếp làm việc trên module Candidates: tách các service tập trung (candidate processor, orchestration service, dashboard cache, bulk actions), viết unit test và property test đảm bảo chuẩn production." data-en="An internal AI-integrated ATS (Applicant Tracking System) supporting end-to-end recruitment: job posting, candidate management, and AI-generated JD/email content. Directly worked on the Candidates module: split monolithic services (candidate processor, orchestration service, dashboard cache, bulk actions), wrote unit and property tests to meet production standards.">Hệ thống ATS (Applicant Tracking System) nội bộ tích hợp AI, hỗ trợ quy trình tuyển dụng end-to-end: đăng tin, quản lý ứng viên, sinh nội dung JD/email bằng AI. Trực tiếp làm việc trên module Candidates: tách các service tập trung (candidate processor, orchestration service, dashboard cache, bulk actions), viết unit test và property test đảm bảo chuẩn production.</span>
         </p>
         <ul>
-          <li>Thiết kế lại kiến trúc module Candidates theo hướng service nhỏ, gọn (candidate-apply-orchestration, dashboard cache, tenant resolver, bulk service), giảm coupling và tăng khả năng bảo trì.</li>
-          <li>Xây dựng background processor xử lý pipeline ứng viên (candidate.processor) và bộ test đi kèm (Jest, spec + property-based test).</li>
-          <li>Làm việc với API backend NestJS (Fastify), Prisma ORM, BullMQ cho job queue, Redis cache, RBAC theo role (TA, Admin, Platform Admin).</li>
-          <li>Phối hợp với AI service viết bằng FastAPI + LangChain/OpenAI để sinh JD, email tuyển dụng tự động (GPT-4o / GPT-4o-mini).</li>
-          <li>Đảm bảo chất lượng qua verify-readiness script, production-contract-check, và các bài audit tenant/billing/hot-query.</li>
+          <li><span data-vi="Thiết kế lại kiến trúc module Candidates theo hướng service nhỏ, gọn (candidate-apply-orchestration, dashboard cache, tenant resolver, bulk service), giảm coupling và tăng khả năng bảo trì." data-en="Redesigned the Candidates module architecture into smaller, focused services (candidate-apply-orchestration, dashboard cache, tenant resolver, bulk service), reducing coupling and improving maintainability.">Thiết kế lại kiến trúc module Candidates theo hướng service nhỏ, gọn (candidate-apply-orchestration, dashboard cache, tenant resolver, bulk service), giảm coupling và tăng khả năng bảo trì.</span></li>
+          <li><span data-vi="Xây dựng background processor xử lý pipeline ứng viên (candidate.processor) và bộ test đi kèm (Jest, spec + property-based test)." data-en="Built a background processor for the candidate pipeline (candidate.processor) with accompanying tests (Jest, spec + property-based tests).">Xây dựng background processor xử lý pipeline ứng viên (candidate.processor) và bộ test đi kèm (Jest, spec + property-based test).</span></li>
+          <li><span data-vi="Làm việc với API backend NestJS (Fastify), Prisma ORM, BullMQ cho job queue, Redis cache, RBAC theo role (TA, Admin, Platform Admin)." data-en="Worked with NestJS (Fastify) backend API, Prisma ORM, BullMQ for job queues, Redis cache, and RBAC by role (TA, Admin, Platform Admin).">Làm việc với API backend NestJS (Fastify), Prisma ORM, BullMQ cho job queue, Redis cache, RBAC theo role (TA, Admin, Platform Admin).</span></li>
+          <li><span data-vi="Phối hợp với AI service viết bằng FastAPI + LangChain/OpenAI để sinh JD, email tuyển dụng tự động (GPT-4o / GPT-4o-mini)." data-en="Collaborated with an AI service built on FastAPI + LangChain/OpenAI to auto-generate JDs and recruitment emails (GPT-4o / GPT-4o-mini).">Phối hợp với AI service viết bằng FastAPI + LangChain/OpenAI để sinh JD, email tuyển dụng tự động (GPT-4o / GPT-4o-mini).</span></li>
+          <li><span data-vi="Đảm bảo chất lượng qua verify-readiness script, production-contract-check, và các bài audit tenant/billing/hot-query." data-en="Ensured quality via verify-readiness scripts, production-contract-checks, and tenant/billing/hot-query audits.">Đảm bảo chất lượng qua verify-readiness script, production-contract-check, và các bài audit tenant/billing/hot-query.</span></li>
         </ul>
         <div class="stack">
           <span class="stack-label">Stack</span>
@@ -644,20 +693,21 @@
         </div>
       </article>
 
+      <!-- Project 3 -->
       <article class="proj">
         <div class="proj-top">
           <div class="proj-name">USC Platform — 24-Microservice Rust Backend</div>
         </div>
         <div class="proj-tagline">Clean Architecture · gRPC · Event-driven · Blockchain &amp; Wallet</div>
         <p class="proj-desc">
-          Hệ sinh thái backend quy mô lớn gồm 24 microservice viết bằng Rust (Gateway, Auth, User, Blockchain Core, Wallet, Social, Commerce, AI, Video, Search, Recommendation, Advertising, Jobs Grab, World/Metaverse...), giao tiếp qua gRPC, kiến trúc Clean Architecture (Porto Pattern) đồng nhất, phục vụ cho các app Flutter (mobile) và Next.js (web) trong hệ thống APPS-W.
+          <span data-vi="Hệ sinh thái backend quy mô lớn gồm 24 microservice viết bằng Rust (Gateway, Auth, User, Blockchain Core, Wallet, Social, Commerce, AI, Video, Search, Recommendation, Advertising, Jobs Grab, World/Metaverse...), giao tiếp qua gRPC, kiến trúc Clean Architecture (Porto Pattern) đồng nhất, phục vụ cho các app Flutter (mobile) và Next.js (web) trong hệ thống APPS-W." data-en="A large-scale backend ecosystem of 24 microservices written in Rust (Gateway, Auth, User, Blockchain Core, Wallet, Social, Commerce, AI, Video, Search, Recommendation, Advertising, Jobs Grab, World/Metaverse...), communicating via gRPC with a unified Clean Architecture (Porto Pattern), serving Flutter (mobile) and Next.js (web) apps in the APPS-W system.">Hệ sinh thái backend quy mô lớn gồm 24 microservice viết bằng Rust (Gateway, Auth, User, Blockchain Core, Wallet, Social, Commerce, AI, Video, Search, Recommendation, Advertising, Jobs Grab, World/Metaverse...), giao tiếp qua gRPC, kiến trúc Clean Architecture (Porto Pattern) đồng nhất, phục vụ cho các app Flutter (mobile) và Next.js (web) trong hệ thống APPS-W.</span>
         </p>
         <ul>
-          <li>Xây dựng service theo Clean Architecture (api/grpc → application → infrastructure), chuẩn hoá proto (`oneof result`, UUID v7, timestamp), tách domain model khỏi proto để dễ bảo trì.</li>
-          <li>Làm việc với hạ tầng dữ liệu đa dạng: ScyllaDB (primary DB), Redis Cluster (cache/session), ClickHouse (OLAP/analytics), Qdrant (vector embeddings cho AI service), InfluxDB (metrics timeseries).</li>
-          <li>Triển khai giao tiếp bất đồng bộ, event-driven giữa các service qua Kafka (KRaft mode, 3 brokers) cho Notification, Analytics, Recommendation.</li>
-          <li>Tham gia các service nghiệp vụ trọng yếu: Blockchain Core (consensus, transactions), Wallet (balances, transfers), Jobs Grab (marketplace, matching), AI (embeddings, inference, personalization).</li>
-          <li>Đảm bảo chất lượng qua `cargo fmt` → `cargo clippy` → `cargo test` (unit + integration + E2E) → `cargo build --release`; đóng gói Docker/Kubernetes.</li>
+          <li><span data-vi="Xây dựng service theo Clean Architecture (api/grpc → application → infrastructure), chuẩn hoá proto (`oneof result`, UUID v7, timestamp), tách domain model khỏi proto để dễ bảo trì." data-en="Built services following Clean Architecture (api/grpc → application → infrastructure), standardized proto definitions (`oneof result`, UUID v7, timestamp), decoupled domain models from proto for easier maintenance.">Xây dựng service theo Clean Architecture (api/grpc → application → infrastructure), chuẩn hoá proto (`oneof result`, UUID v7, timestamp), tách domain model khỏi proto để dễ bảo trì.</span></li>
+          <li><span data-vi="Làm việc với hạ tầng dữ liệu đa dạng: ScyllaDB (primary DB), Redis Cluster (cache/session), ClickHouse (OLAP/analytics), Qdrant (vector embeddings cho AI service), InfluxDB (metrics timeseries)." data-en="Worked with diverse data infrastructure: ScyllaDB (primary DB), Redis Cluster (cache/session), ClickHouse (OLAP/analytics), Qdrant (vector embeddings for AI service), InfluxDB (metrics timeseries).">Làm việc với hạ tầng dữ liệu đa dạng: ScyllaDB (primary DB), Redis Cluster (cache/session), ClickHouse (OLAP/analytics), Qdrant (vector embeddings cho AI service), InfluxDB (metrics timeseries).</span></li>
+          <li><span data-vi="Triển khai giao tiếp bất đồng bộ, event-driven giữa các service qua Kafka (KRaft mode, 3 brokers) cho Notification, Analytics, Recommendation." data-en="Implemented async, event-driven communication between services via Kafka (KRaft mode, 3 brokers) for Notification, Analytics, and Recommendation.">Triển khai giao tiếp bất đồng bộ, event-driven giữa các service qua Kafka (KRaft mode, 3 brokers) cho Notification, Analytics, Recommendation.</span></li>
+          <li><span data-vi="Tham gia các service nghiệp vụ trọng yếu: Blockchain Core (consensus, transactions), Wallet (balances, transfers), Jobs Grab (marketplace, matching), AI (embeddings, inference, personalization)." data-en="Contributed to core business services: Blockchain Core (consensus, transactions), Wallet (balances, transfers), Jobs Grab (marketplace, matching), AI (embeddings, inference, personalization).">Tham gia các service nghiệp vụ trọng yếu: Blockchain Core (consensus, transactions), Wallet (balances, transfers), Jobs Grab (marketplace, matching), AI (embeddings, inference, personalization).</span></li>
+          <li><span data-vi="Đảm bảo chất lượng qua `cargo fmt` → `cargo clippy` → `cargo test` (unit + integration + E2E) → `cargo build --release`; đóng gói Docker/Kubernetes." data-en="Ensured quality through `cargo fmt` → `cargo clippy` → `cargo test` (unit + integration + E2E) → `cargo build --release`; packaged with Docker/Kubernetes.">Đảm bảo chất lượng qua `cargo fmt` → `cargo clippy` → `cargo test` (unit + integration + E2E) → `cargo build --release`; đóng gói Docker/Kubernetes.</span></li>
         </ul>
         <div class="stack">
           <span class="stack-label">Stack</span>
@@ -679,27 +729,27 @@
     </section>
 
     <section class="section">
-      <div class="section-head"><h2>Kinh nghiệm làm việc</h2></div>
+      <div class="section-head"><h2><span data-vi="Kinh nghiệm làm việc" data-en="Work Experience">Kinh nghiệm làm việc</span></h2></div>
 
       <div class="exp-item">
         <div class="exp-date">2023 – 2024</div>
         <div>
           <div class="exp-title">FPT Software — Quy Nhơn</div>
-          <div class="exp-sub">Nhân viên — Data / ETL</div>
+          <div class="exp-sub"><span data-vi="Nhân viên — Data / ETL" data-en="Staff — Data / ETL">Nhân viên — Data / ETL</span></div>
           <ul>
-            <li>Làm việc với Apache Airflow, xây dựng pipeline lấy dữ liệu từ hệ thống này chuyển sang hệ thống khác (ETL).</li>
+            <li><span data-vi="Làm việc với Apache Airflow, xây dựng pipeline lấy dữ liệu từ hệ thống này chuyển sang hệ thống khác (ETL)." data-en="Worked with Apache Airflow to build data pipelines transferring data between systems (ETL).">Làm việc với Apache Airflow, xây dựng pipeline lấy dữ liệu từ hệ thống này chuyển sang hệ thống khác (ETL).</span></li>
           </ul>
         </div>
       </div>
 
       <div class="exp-item">
-        <div class="exp-date">2020 – Hiện tại</div>
+        <div class="exp-date"><span data-vi="2020 – Hiện tại" data-en="2020 – Present">2020 – Hiện tại</span></div>
         <div>
           <div class="exp-title">Online Jobs (Freelance)</div>
           <div class="exp-sub">Backend Developer</div>
           <ul>
-            <li>Nhận yêu cầu và xây dựng các microservices Back-end sử dụng Rust và Golang.</li>
-            <li>Hợp tác với nhiều freelancer khác theo từng dự án (backend, AI, mobile) để hoàn thiện sản phẩm end-to-end cho khách hàng.</li>
+            <li><span data-vi="Nhận yêu cầu và xây dựng các microservices Back-end sử dụng Rust và Golang." data-en="Took client requirements and built backend microservices using Rust and Golang.">Nhận yêu cầu và xây dựng các microservices Back-end sử dụng Rust và Golang.</span></li>
+            <li><span data-vi="Hợp tác với nhiều freelancer khác theo từng dự án (backend, AI, mobile) để hoàn thiện sản phẩm end-to-end cho khách hàng." data-en="Collaborated with other freelancers across projects (backend, AI, mobile) to deliver end-to-end products for clients.">Hợp tác với nhiều freelancer khác theo từng dự án (backend, AI, mobile) để hoàn thiện sản phẩm end-to-end cho khách hàng.</span></li>
           </ul>
         </div>
       </div>
@@ -707,32 +757,32 @@
       <div class="exp-item">
         <div class="exp-date">2015 – 2019</div>
         <div>
-          <div class="exp-title">Nhóm bạn bán hàng chung</div>
-          <div class="exp-sub">Bán hàng</div>
+          <div class="exp-title"><span data-vi="Nhóm bạn bán hàng chung" data-en="Group Sales Team">Nhóm bạn bán hàng chung</span></div>
+          <div class="exp-sub"><span data-vi="Bán hàng" data-en="Sales">Bán hàng</span></div>
           <ul>
-            <li>Tạo kênh nội dung trên các nền tảng mạng xã hội, chạy quảng cáo, mua bán hàng.</li>
+            <li><span data-vi="Tạo kênh nội dung trên các nền tảng mạng xã hội, chạy quảng cáo, mua bán hàng." data-en="Created content channels on social media platforms, ran paid advertising, and managed buying and selling.">Tạo kênh nội dung trên các nền tảng mạng xã hội, chạy quảng cáo, mua bán hàng.</span></li>
           </ul>
         </div>
       </div>
     </section>
 
     <section class="section">
-      <div class="section-head"><h2>Hoạt động</h2></div>
+      <div class="section-head"><h2><span data-vi="Hoạt động" data-en="Activities">Hoạt động</span></h2></div>
       <div class="activity-item">
         <div class="exp-date">2020</div>
         <div>
-          <div class="exp-title">Câu lạc bộ AbangB — Đại học FPT</div>
-          <div class="exp-sub">Người sáng lập / Trưởng nhóm tình nguyện</div>
+          <div class="exp-title"><span data-vi="Câu lạc bộ AbangB — Đại học FPT" data-en="AbangB Club — FPT University">Câu lạc bộ AbangB — Đại học FPT</span></div>
+          <div class="exp-sub"><span data-vi="Người sáng lập / Trưởng nhóm tình nguyện" data-en="Founder / Volunteer Team Leader">Người sáng lập / Trưởng nhóm tình nguyện</span></div>
           <ul>
-            <li>Thành lập và dẫn dắt câu lạc bộ tình nguyện AbangB tại Đại học FPT.</li>
-            <li>Tổ chức tập hợp quà và phân phát tới người vô gia cư; quyên góp hỗ trợ người khó khăn trong mùa dịch Covid-19.</li>
+            <li><span data-vi="Thành lập và dẫn dắt câu lạc bộ tình nguyện AbangB tại Đại học FPT." data-en="Founded and led the AbangB volunteer club at FPT University.">Thành lập và dẫn dắt câu lạc bộ tình nguyện AbangB tại Đại học FPT.</span></li>
+            <li><span data-vi="Tổ chức tập hợp quà và phân phát tới người vô gia cư; quyên góp hỗ trợ người khó khăn trong mùa dịch Covid-19." data-en="Organized gift collection and distribution to homeless people; raised donations to support those in need during the Covid-19 pandemic.">Tổ chức tập hợp quà và phân phát tới người vô gia cư; quyên góp hỗ trợ người khó khăn trong mùa dịch Covid-19.</span></li>
           </ul>
         </div>
       </div>
     </section>
 
     <section class="section">
-      <div class="section-head"><h2>Kỹ năng chi tiết</h2></div>
+      <div class="section-head"><h2><span data-vi="Kỹ năng chi tiết" data-en="Detailed Skills">Kỹ năng chi tiết</span></h2></div>
       <div class="skills-main">
         <div class="skill-cat">
           <h4>AI / Research</h4>
@@ -779,11 +829,11 @@
             <span class="tag">TypeScript</span>
           </div>
           <div class="links">
-            <a href="https://www.youtube.com/watch?v=GH4irC1B9AA" target="_blank" rel="noopener">Demo video: youtube.com/watch?v=GH4irC1B9AA</a>
+            <a href="https://www.youtube.com/watch?v=GH4irC1B9AA" target="_blank" rel="noopener"><span data-vi="Demo video: youtube.com/watch?v=GH4irC1B9AA" data-en="Demo video: youtube.com/watch?v=GH4irC1B9AA">Demo video: youtube.com/watch?v=GH4irC1B9AA</span></a>
           </div>
         </div>
         <div class="skill-cat">
-          <h4>Hạ tầng &amp; Công cụ</h4>
+          <h4><span data-vi="Hạ tầng &amp; Công cụ" data-en="Infrastructure &amp; Tools">Hạ tầng &amp; Công cụ</span></h4>
           <div class="tags">
             <span class="tag">Git</span>
             <span class="tag">Docker</span>
@@ -796,17 +846,17 @@
           </div>
         </div>
         <div class="skill-cat">
-          <h4>Quản lý dự án / Production</h4>
+          <h4><span data-vi="Quản lý dự án / Production" data-en="Project Management / Production">Quản lý dự án / Production</span></h4>
           <div class="tags">
-            <span class="tag">Quản lý production</span>
+            <span class="tag"><span data-vi="Quản lý production" data-en="Production management">Quản lý production</span></span>
             <span class="tag">Agile</span>
             <span class="tag">Notion</span>
           </div>
         </div>
         <div class="skill-cat">
-          <h4>Nền tảng khác</h4>
+          <h4><span data-vi="Nền tảng khác" data-en="Other">Nền tảng khác</span></h4>
           <div class="tags">
-            <span class="tag">Marketing &amp; Tài chính doanh nghiệp</span>
+            <span class="tag"><span data-vi="Marketing &amp; Tài chính doanh nghiệp" data-en="Marketing &amp; Corporate Finance">Marketing &amp; Tài chính doanh nghiệp</span></span>
           </div>
         </div>
       </div>
@@ -814,6 +864,33 @@
 
   </main>
 </div>
+
+<script>
+  function setLang(lang) {
+    // Update html lang attribute
+    document.documentElement.lang = lang;
+
+    // Update all translatable nodes
+    document.querySelectorAll('[data-vi][data-en]').forEach(function(el) {
+      el.textContent = el.getAttribute('data-' + lang);
+    });
+
+    // Update button states
+    document.getElementById('btn-vi').classList.toggle('active', lang === 'vi');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+    // Persist preference
+    localStorage.setItem('cv-lang', lang);
+  }
+
+  // Restore language preference on load
+  (function() {
+    var saved = localStorage.getItem('cv-lang');
+    if (saved && saved !== 'vi') {
+      setLang(saved);
+    }
+  })();
+</script>
 
 </body>
 </html>
